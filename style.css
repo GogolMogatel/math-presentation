@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: #081426; color: #f4f7fb;
+  font-family: Arial, Helvetica, sans-serif; display: flex; flex-direction: column;
+}
+.presentation { width: min(1100px, 92vw); margin: auto; min-height: 78vh; display: grid; place-items: center; }
+.slide {
+  display: none; width: 100%; min-height: 65vh; padding: clamp(28px, 6vw, 76px);
+  border: 1px solid #24415f; border-radius: 24px;
+  background: radial-gradient(circle at top right, #173b59 0, #10243d 35%, #0c1a2d 78%);
+  box-shadow: 0 24px 70px #0006; animation: appear .35s ease;
+}
+.slide.active { display: flex; flex-direction: column; justify-content: center; }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.eyebrow { color: #56d6c9; font-size: 13px; font-weight: bold; letter-spacing: 3px; margin-bottom: 26px; }
+h1 { font-size: clamp(32px, 5vw, 58px); line-height: 1.08; margin: 0 0 22px; }
+h2 { color: #64d8d0; font-size: clamp(24px, 3vw, 36px); margin: 0 0 24px; }
+p, li { font-size: clamp(18px, 2vw, 24px); line-height: 1.55; color: #d8e2ed; }
+ul { padding-left: 1.2em; }
+li { margin: 9px 0; }
+.lead { color: #64d8d0; margin-top: 28px; }
+.author, .note { font-size: 15px; color: #9fb2c6; }
+.formula {
+  margin: 16px 0; padding: 18px 24px; border-left: 4px solid #56d6c9;
+  background: #142f49; border-radius: 10px; color: #8de8df;
+  font-size: clamp(22px, 3vw, 34px); font-weight: bold;
+}
+.result { margin-top: 18px; padding: 18px 22px; background: #123f43; border: 1px solid #287c78; border-radius: 12px; color: #8cf0d7; font-size: clamp(20px, 2.5vw, 28px); font-weight: bold; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: clamp(16px, 2vw, 22px); }
+th, td { text-align: left; padding: 15px; border-bottom: 1px solid #31506d; }
+th { color: #66ddd2; }
+.navigation { display: flex; justify-content: center; align-items: center; gap: 24px; padding: 20px; }
+button { border: 0; border-radius: 10px; padding: 13px 22px; background: #55cfc5; color: #071927; font-size: 16px; font-weight: bold; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+#counter { color: #b8c9d9; min-width: 60px; text-align: center; }
+@media (max-width: 600px) {
+  .presentation { min-height: 75vh; }
+  .slide { min-height: 68vh; padding: 26px; }
+  .navigation { gap: 10px; }
+  button { padding: 11px 14px; }
+}
